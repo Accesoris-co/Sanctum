@@ -42,35 +42,6 @@
 - **Lucide React**
 - Tipografi Google Fonts: `Shippori Mincho`, `Noto Serif JP`, `Zen Kaku Gothic New`, dan `JetBrains Mono`
 
----
-
-## 📁 Struktur Proyek
-
-```text
-Sanctum/
-├── index.html
-├── package.json
-├── vite.config.ts
-├── tsconfig.json
-└── src/
-    ├── App.tsx                       # Orkestrasi utama, state & HUD koordinat
-    ├── index.css                     # Sistem gaya Wabi-Sabi, Washi & cap Hanko
-    ├── main.tsx
-    ├── types/
-    │   └── sanctum.ts                # Definisi tipe StoryEntry, WorldRegion, Coordinates
-    ├── data/
-    │   ├── worldRegions.ts           # Definisi 7 wilayah, landmark, format koordinat & sektor
-    │   └── seedStories.ts            # 7 kisah awal di berbagai penjuru dunia
-    ├── utils/
-    │   └── worldMapGenerator.ts      # Generator tekstur peta Washi/Sumi-e & deteksi wilayah
-    └── components/
-        ├── SanctumGlobe.tsx          # Komponen bola dunia 3D interaktif (Three.js)
-        ├── ArchiveSidebar.tsx        # Panel kiri pustaka cerita & atlas wilayah
-        ├── StoryReaderModal.tsx      # Panel kanan pembaca naskah & tombol Tomoshibi
-        └── StoryComposerModal.tsx    # Form penulisan kisah berbasis titik koordinat
-```
-
----
 
 ## 🚀 Cara Menjalankan secara Lokal
 

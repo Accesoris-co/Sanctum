@@ -1,0 +1,23 @@
+# SANCTUM — Kebutuhan Sistem & Dependensi
+# Catatan: Proyek ini berbasis Node.js / React / Vite.
+# Instalasi otomatis dijalankan melalui package.json (`npm install`).
+
+# Runtime
+node>=18.0.0   # Teruji pada v22.15.1
+npm>=9.0.0     # Teruji pada v10.9.2
+
+# Production Dependencies (package.json)
+lucide-react@^0.468.0
+react@^19.0.0
+react-dom@^19.0.0
+tailwindcss@^4.0.0
+three@^0.172.0
+
+# Development Dependencies (package.json)
+@tailwindcss/vite@^4.0.0
+@types/react@^19.0.0
+@types/react-dom@^19.0.0
+@types/three@^0.172.0
+@vitejs/plugin-react@^4.3.4
+typescript~5.7.2
+vite@^6.0.5
