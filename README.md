@@ -4,7 +4,7 @@
 
 ---
 
-## ✨ Fitur Utama
+##  Fitur Utama
 
 1. **Bola Dunia 3D Kartografi Jepang (Three.js)**
    - Peta dunia ilustrasi prosedural bertekstur kertas *Washi*, garis pantai tinta *Sumi-e*, kontur topografi (*bump map*), jalur pelayaran cerita, dan cincin astrolab (*Tenmongaku*).
