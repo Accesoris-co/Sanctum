@@ -44,18 +44,18 @@ export const ArchiveSidebar: React.FC<ArchiveSidebarProps> = ({
     return (
       <button
         onClick={onToggle}
-        className="washi-panel fixed left-4 top-20 z-20 px-3 py-2.5 rounded-lg flex items-center gap-2 text-xs font-medium text-[#231F1B] hover:bg-[#FAF6EE] transition-colors cursor-pointer"
+        className="washi-panel fixed left-3 sm:left-4 top-[4.75rem] sm:top-20 z-20 px-3 py-2.5 rounded-lg flex items-center gap-2 text-xs font-medium text-[#231F1B] hover:bg-[#FAF6EE] transition-colors cursor-pointer"
         title="Buka Arsip Dunia"
       >
         <BookOpen className="w-4 h-4 text-[#C84B31]" />
-        <span className="hidden sm:inline font-mincho">Arsip ({stories.length})</span>
+        <span className="font-mincho">Arsip ({stories.length})</span>
         <ChevronRight className="w-3.5 h-3.5 text-[#786E62]" />
       </button>
     );
   }
 
   return (
-    <aside className="washi-panel fixed left-4 top-20 bottom-20 w-[min(360px,calc(100vw-2rem))] rounded-lg z-20 flex flex-col overflow-hidden">
+    <aside className="washi-panel fixed inset-x-3 bottom-16 max-h-[65vh] sm:inset-x-auto sm:left-4 sm:top-20 sm:bottom-20 sm:max-h-none sm:w-[360px] rounded-xl sm:rounded-lg z-20 flex flex-col overflow-hidden">
       {/* Header & Tabs */}
       <div className="px-4 pt-4 pb-3 border-b border-[#342C24]/15">
         <div className="flex items-center justify-between mb-3">

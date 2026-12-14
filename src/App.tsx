@@ -36,7 +36,9 @@ export default function App() {
   });
 
   const [selectedStory, setSelectedStory] = useState<StoryEntry | null>(null);
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
   const [isPinningMode, setIsPinningMode] = useState(false);
   const [draftCoordinates, setDraftCoordinates] = useState<Coordinates | null>(null);
   const [hoveredCoordinates, setHoveredCoordinates] = useState<Coordinates | null>(null);
@@ -69,6 +71,9 @@ export default function App() {
     setSelectedStory(story);
     setFocusCoordinates({ ...story.coordinates });
     setAutoRotate(false);
+    if (window.innerWidth < 640) {
+      setIsSidebarOpen(false);
+    }
   };
 
   const handleFocusRegion = (coords: Coordinates) => {
@@ -133,7 +138,7 @@ export default function App() {
       />
 
       {/* Top Japanese Washi Header */}
-      <header className="fixed top-4 left-4 right-4 z-20 flex items-center justify-between gap-3 pointer-events-none">
+      <header className="fixed safe-top left-3 right-3 sm:left-4 sm:right-4 z-20 flex items-center justify-between gap-2 sm:gap-3 pointer-events-none">
         <div className="washi-panel px-4 py-2.5 rounded-lg flex items-center gap-3 pointer-events-auto">
           <div className="hanko-seal w-9 h-9 text-sm">聖域</div>
           <div>
@@ -166,14 +171,17 @@ export default function App() {
 
           <button
             onClick={togglePinningMode}
-            className={`px-4 py-2.5 rounded-lg flex items-center gap-2 text-xs font-medium transition-all cursor-pointer shadow-md border ${
+            className={`px-3 sm:px-4 py-2.5 rounded-lg flex items-center gap-2 text-xs font-medium transition-all cursor-pointer shadow-md border ${
               isPinningMode
                 ? 'bg-[#231F1B] text-[#F3EDE0] border-[#B68D40]'
                 : 'bg-[#C84B31] text-[#FAF6EE] border-[#C84B31] hover:bg-[#A53720]'
             }`}
           >
             <Feather className="w-3.5 h-3.5" />
-            <span>{isPinningMode ? 'Batal Pilih Titik' : 'Tulis Catatan di Dunia'}</span>
+            <span className="hidden xs:inline sm:inline">
+              {isPinningMode ? 'Batal Pilih Titik' : 'Tulis Catatan'}
+            </span>
+            <span className="hidden md:inline">{isPinningMode ? '' : 'di Dunia'}</span>
           </button>
         </div>
       </header>
@@ -219,8 +227,8 @@ export default function App() {
       )}
 
       {/* Bottom Live Coordinate & Region HUD */}
-      <footer className="fixed bottom-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-        <div className="washi-panel px-4 py-2 rounded-full flex items-center gap-3 text-xs text-[#231F1B] pointer-events-auto">
+      <footer className="fixed safe-bottom left-3 right-3 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-20 pointer-events-none flex justify-center">
+        <div className="washi-panel px-3.5 sm:px-4 py-2 rounded-full flex items-center gap-2.5 sm:gap-3 text-[11px] sm:text-xs text-[#231F1B] pointer-events-auto max-w-full truncate">
           {hoveredCoordinates && hoveredInfo ? (
             <>
               <div className="flex items-center gap-1.5">

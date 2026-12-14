@@ -27,7 +27,7 @@ export const StoryReaderModal: React.FC<StoryReaderModalProps> = ({
 
   return (
     <aside
-      className="washi-panel fixed right-4 top-20 bottom-20 w-[min(430px,calc(100vw-2rem))] rounded-lg z-30 flex flex-col overflow-hidden"
+      className="washi-panel fixed inset-x-3 bottom-16 max-h-[72vh] sm:inset-x-auto sm:right-4 sm:top-20 sm:bottom-20 sm:max-h-none sm:w-[430px] rounded-xl sm:rounded-lg z-30 flex flex-col overflow-hidden"
       style={{ borderColor: 'rgba(52, 44, 36, 0.22)' }}
     >
       {/* Top decorative vermilion ink line */}

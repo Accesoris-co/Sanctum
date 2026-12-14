@@ -38,6 +38,7 @@
 - **React 19** + **TypeScript**
 - **Vite 6**
 - **Three.js** (3D Globe, OrbitControls, Raycasting, Procedural Canvas Texture)
+- **Capacitor** (`@capacitor/core`, `@capacitor/android`, `@capacitor/ios`) untuk aplikasi native Android & iOS
 - **Tailwind CSS v4**
 - **Lucide React**
 - Tipografi Google Fonts: `Shippori Mincho`, `Noto Serif JP`, `Zen Kaku Gothic New`, dan `JetBrains Mono`
@@ -69,3 +70,26 @@ npm run build
 # Pratinjau hasil build produksi
 npm run preview
 ```
+
+---
+
+## 📱 Menjalankan Versi Mobile (Android & iOS via Capacitor)
+
+Setelah melakukan perubahan pada kode web, jalankan perintah sinkronisasi terlebih dahulu agar aset terbaru masuk ke proyek native (`android/` dan `ios/`):
+
+```bash
+# Build web bundle (dist/) dan sinkronkan ke Android & iOS
+npm run mobile:build
+```
+
+### Android (memerlukan Android Studio)
+```bash
+npm run cap:android
+```
+Lalu jalankan di emulator atau perangkat Android melalui Android Studio (`Run 'app'`).
+
+### iOS (memerlukan macOS & Xcode)
+```bash
+npm run cap:ios
+```
+Lalu jalankan di simulator atau perangkat iPhone/iPad melalui Xcode.

@@ -97,8 +97,9 @@ export const SanctumGlobe: React.FC<SanctumGlobeProps> = ({
     const scene = new THREE.Scene();
     scene.background = new THREE.Color('#14161B');
 
+    const isPortrait = width < height;
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 1.4, 5.6);
+    camera.position.set(0, 1.3, isPortrait ? 7.2 : 5.6);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(width, height);
@@ -112,9 +113,13 @@ export const SanctumGlobe: React.FC<SanctumGlobeProps> = ({
     controls.dampingFactor = 0.06;
     controls.enablePan = false;
     controls.minDistance = 3.05;
-    controls.maxDistance = 7.8;
+    controls.maxDistance = 9.2;
     controls.rotateSpeed = 0.65;
     controls.zoomSpeed = 0.85;
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_ROTATE,
+    };
 
     // Warm Japanese Paper Lighting
     const ambientLight = new THREE.AmbientLight('#FFF7EA', 1.35);
@@ -533,7 +538,7 @@ export const SanctumGlobe: React.FC<SanctumGlobeProps> = ({
   return (
     <div
       ref={containerRef}
-      className="w-full h-full relative select-none"
+      className="w-full h-full relative select-none touch-none"
       aria-label="Peta Dunia 3D Sanctum"
     />
   );
