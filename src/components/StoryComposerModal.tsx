@@ -118,6 +118,7 @@ export const StoryComposerModal: React.FC<StoryComposerModalProps> = ({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
+              maxLength={120}
               placeholder="Contoh: Pagi Pertama Setelah Hujan Reda..."
               className="w-full px-3 py-2 rounded bg-[#FAF6EE] border border-[#342C24]/20 focus:outline-none focus:border-[#C84B31] font-mincho text-base"
               required
@@ -133,6 +134,7 @@ export const StoryComposerModal: React.FC<StoryComposerModalProps> = ({
                 type="text"
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
+                maxLength={60}
                 placeholder="Nama atau nama pena"
                 className="w-full px-3 py-2 rounded bg-[#FAF6EE] border border-[#342C24]/20 focus:outline-none focus:border-[#C84B31]"
                 required
@@ -146,6 +148,7 @@ export const StoryComposerModal: React.FC<StoryComposerModalProps> = ({
                 type="text"
                 value={ageOrChapter}
                 onChange={(e) => setAgeOrChapter(e.target.value)}
+                maxLength={60}
                 placeholder="Mis. Tahun ke-27 · Perjalanan"
                 className="w-full px-3 py-2 rounded bg-[#FAF6EE] border border-[#342C24]/20 focus:outline-none focus:border-[#C84B31]"
               />
@@ -160,6 +163,7 @@ export const StoryComposerModal: React.FC<StoryComposerModalProps> = ({
               type="text"
               value={customSubLocation}
               onChange={(e) => setCustomSubLocation(e.target.value)}
+              maxLength={100}
               className="w-full px-3 py-2 rounded bg-[#FAF6EE] border border-[#342C24]/20 focus:outline-none focus:border-[#C84B31] text-xs"
             />
           </div>
@@ -248,6 +252,7 @@ export const StoryComposerModal: React.FC<StoryComposerModalProps> = ({
               rows={5}
               value={content}
               onChange={(e) => setContent(e.target.value)}
+              maxLength={5000}
               placeholder="Tuliskan kenangan, pelajaran hidup, atau surat yang ingin Anda titipkan di titik dunia ini..."
               className="w-full px-3 py-2.5 rounded bg-[#FAF6EE] border border-[#342C24]/20 focus:outline-none focus:border-[#C84B31] font-mincho text-[15px] leading-relaxed resize-y"
               required

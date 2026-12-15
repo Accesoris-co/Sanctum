@@ -5,20 +5,53 @@ import { SanctumGlobe } from './components/SanctumGlobe';
 import { StoryComposerModal } from './components/StoryComposerModal';
 import { StoryReaderModal } from './components/StoryReaderModal';
 import { SEED_STORIES } from './data/seedStories';
-import { formatCoordinates, getSectorCode } from './data/worldRegions';
-import { Coordinates, StoryEntry } from './types/sanctum';
+import { formatCoordinates, getSectorCode, MOOD_META } from './data/worldRegions';
+import { Coordinates, StoryEntry, StoryMood } from './types/sanctum';
 import { identifyLocation } from './utils/worldMapGenerator';
 
 const STORAGE_KEY = 'sanctum_world_stories_v1';
 const BLESSED_KEY = 'sanctum_blessed_ids_v1';
+
+function isValidStoryEntry(item: unknown): item is StoryEntry {
+  if (!item || typeof item !== 'object') return false;
+  const s = item as Record<string, unknown>;
+  const coords = s.coordinates as Record<string, unknown> | undefined;
+  return (
+    typeof s.id === 'string' &&
+    typeof s.title === 'string' &&
+    typeof s.author === 'string' &&
+    typeof s.authorSeal === 'string' &&
+    typeof s.content === 'string' &&
+    typeof s.excerpt === 'string' &&
+    typeof s.regionId === 'string' &&
+    typeof s.regionName === 'string' &&
+    typeof s.subLocation === 'string' &&
+    typeof s.mood === 'string' &&
+    Object.prototype.hasOwnProperty.call(MOOD_META, s.mood as StoryMood) &&
+    typeof s.season === 'string' &&
+    typeof s.createdAt === 'string' &&
+    typeof s.blessings === 'number' &&
+    Number.isFinite(s.blessings) &&
+    !!coords &&
+    typeof coords.lat === 'number' &&
+    typeof coords.lng === 'number' &&
+    coords.lat >= -90 &&
+    coords.lat <= 90 &&
+    coords.lng >= -180 &&
+    coords.lng <= 180
+  );
+}
 
 export default function App() {
   const [stories, setStories] = useState<StoryEntry[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as StoryEntry[];
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        const parsed: unknown = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          const valid = parsed.filter(isValidStoryEntry);
+          if (valid.length > 0) return valid;
+        }
       }
     } catch {
       // Fallback to seed stories
@@ -29,10 +62,16 @@ export default function App() {
   const [blessedIds, setBlessedIds] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(BLESSED_KEY);
-      return saved ? (JSON.parse(saved) as string[]) : [];
+      if (saved) {
+        const parsed: unknown = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          return parsed.filter((id): id is string => typeof id === 'string');
+        }
+      }
     } catch {
-      return [];
+      // Fallback to empty
     }
+    return [];
   });
 
   const [selectedStory, setSelectedStory] = useState<StoryEntry | null>(null);
